@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Runway — 6-Week Exam Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#F6F7FC; --bg-2:#EDEFF8; --surface:#FFFFFF;
+  --ink:#1E2333; --muted:#6B7280; --line:#E7E9F2; --brand:#5B6CFF;
+  --m:#5B6CFF; --e:#E0567E; --p:#0FB5A4; --i:#8B5CF6; --b:#F2A03D;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(30,35,51,.04), 0 12px 30px -18px rgba(30,35,51,.25);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(91,108,255,.10), transparent 60%),
+    radial-gradient(900px 500px at -5% 0%, rgba(224,86,126,.07), transparent 55%),
+    linear-gradient(180deg,var(--bg-1),var(--bg-2));
+  background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px;}
+
+/* HERO */
+.hero{margin-top:34px;background:linear-gradient(135deg,#23264a,#363a6e 55%,#4a3e72);
+  color:#fff;border-radius:26px;padding:34px 34px 30px;
+  box-shadow:0 30px 60px -30px rgba(54,58,110,.6);position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 300px at 100% 0%, rgba(255,255,255,.10), transparent 60%);pointer-events:none;}
+.eyebrow{font-family:'Space Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  font-size:11px;font-weight:600;color:#b9bdf0;margin:0 0 10px;}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);
+  line-height:1.02;margin:0;letter-spacing:-.02em;}
+.hero .sub{color:#c7caf0;margin:10px 0 0;font-size:15px;max-width:48ch;}
+.hero-grid{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;
+  margin-top:26px;position:relative;z-index:1;}
+.countdown{display:flex;gap:14px;}
+.cd-cell{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:12px 14px;min-width:74px;text-align:center;backdrop-filter:blur(4px);}
+.cd-num{font-family:'Space Mono',monospace;font-size:30px;line-height:1;font-weight:700;}
+.cd-lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b9bdf0;margin-top:7px;}
+.examline{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13px;color:#c7caf0;}
+.examline input[type=date]{font-family:'Inter',sans-serif;font-size:13px;color:#fff;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  border-radius:9px;padding:6px 9px;color-scheme:dark;}
+.ring-box{display:flex;align-items:center;gap:18px;}
+.ring{position:relative;width:128px;height:128px;flex:none;}
+.ring svg{transform:rotate(-90deg);}
+.ring .track{stroke:rgba(255,255,255,.16);}
+.ring .fill{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease);}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring .pct b{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;}
+.ring .pct span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c7caf0;margin-top:2px;}
+.ring-meta b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;}
+.ring-meta .of{color:#9fa3d6;font-size:12px;}
+.ring-meta .motto{color:#c7caf0;font-size:13px;margin-top:6px;max-width:22ch;transition:opacity .4s;}
+.ring-meta .tasksmall{color:#9fa3d6;font-size:11.5px;margin-top:4px;}
+
+/* CONTROLS */
+.controls{position:sticky;top:0;z-index:20;margin-top:14px;padding:16px 0 12px;
+  background:linear-gradient(180deg,var(--bg-1) 70%,rgba(246,247,252,0));}
+.weektabs{display:flex;gap:8px;flex-wrap:wrap;}
+.wt{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:12px;padding:10px 15px;cursor:pointer;
+  transition:background .3s var(--ease),color .3s var(--ease),border-color .3s,transform .15s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1;}
+.wt small{font-size:10px;font-weight:500;letter-spacing:.05em;opacity:.8;}
+.wt:hover{transform:translateY(-1px);}
+.wt.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.wt.active small{color:#c8cbe0;}
+.wt.done-week{border-color:var(--p);}
+.wt.done-week::after{content:"✓";color:var(--p);margin-left:2px;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.chip{font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);border-radius:999px;padding:7px 14px;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:all .2s var(--ease);}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));}
+.chip:hover{border-color:#cfd3e6;}
+.chip.active{color:var(--ink);border-color:var(--c,var(--ink));background:color-mix(in srgb,var(--c,#000) 9%,#fff);}
+
+/* WEEK HEAD */
+.weekhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:6px 0 16px;flex-wrap:wrap;}
+.weekhead h2{font-family:'Space Grotesk',sans-serif;font-size:21px;margin:0;letter-spacing:-.01em;}
+.weekhead h2 .wh{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px;}
+.weekhead .phase{font-size:12px;color:var(--muted);margin-top:3px;}
+.weekbar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;max-width:220px;}
+.weekbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .6s var(--ease);}
+
+/* BOARD */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 8px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);}
+.board.show .day{animation:rise .5s var(--ease) forwards;}
+@keyframes rise{to{opacity:1;transform:none;}}
+.day.today{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),var(--shadow);}
+.day.complete{background:linear-gradient(180deg,#fff,#f3fbf8);}
+.day-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.day-top .d-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;}
+.day-top .d-date{font-size:12px;color:var(--muted);margin-left:7px;font-weight:400;}
+.today-pill{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,#fff);padding:3px 8px;border-radius:99px;}
+.d-mini{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;}
+.day.complete .d-mini{color:var(--p);}
+.session{margin-bottom:6px;}
+.session-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--c,var(--muted));margin:12px 0 4px;}
+.session-h .sdot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--muted));}
+.session-h .hrs{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;
+  color:var(--c,var(--muted));background:color-mix(in srgb,var(--c,#888) 12%,#fff);padding:2px 9px;border-radius:99px;font-family:'Space Mono',monospace;}
+.task{display:flex;align-items:flex-start;gap:11px;padding:8px 4px;cursor:pointer;
+  border-radius:10px;transition:background .18s;user-select:none;}
+.task:hover{background:#f6f7fc;}
+.box{flex:none;width:21px;height:21px;border:2px solid #cdd2e4;border-radius:7px;margin-top:1px;
+  display:grid;place-items:center;transition:all .25s var(--ease);}
+.box svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;fill:none;
+  stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s var(--ease);}
+.task.checked .box{background:var(--c,var(--brand));border-color:var(--c,var(--brand));}
+.task.checked .box svg{stroke-dashoffset:0;}
+.task .txt{font-size:14px;line-height:1.4;transition:color .25s,opacity .25s;}
+.task.checked .txt{color:var(--muted);text-decoration:line-through;
+  text-decoration-color:color-mix(in srgb,var(--c,#999) 60%,transparent);opacity:.75;}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:14px;}
+footer{margin-top:34px;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);
+  border-radius:10px;padding:8px 13px;font-size:12.5px;cursor:pointer;transition:all .2s;}
+.reset:hover{border-color:var(--e);color:var(--e);}
+@media (max-width:560px){
+  .hero{padding:26px 22px;} .countdown{gap:9px;}
+  .cd-cell{min-width:60px;padding:10px;} .cd-num{font-size:23px;} .ring{width:104px;height:104px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .board .day{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">6-week exam plan</p>
+    <h1>Study Runway</h1>
+    <p class="sub">Five subjects, your routines, six weeks. ~3.5 h on weekdays, ~3 h at weekends. Tick it off and watch it fill up.</p>
+    <div class="hero-grid">
+      <div>
+        <div class="countdown" id="countdown"></div>
+        <div class="examline"><span>Exams begin</span><input type="date" id="examDate"></div>
+      </div>
+      <div class="ring-box">
+        <div class="ring">
+          <svg width="128" height="128" viewBox="0 0 128 128">
+            <circle class="track" cx="64" cy="64" r="52" fill="none" stroke-width="11"></circle>
+            <circle class="fill" id="ringFill" cx="64" cy="64" r="52" fill="none" stroke-width="11"
+              stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+          </svg>
+          <div class="pct"><b id="pctNum">0%</b><span>done</span></div>
+        </div>
+        <div class="ring-meta">
+          <b id="hoursDone">0h <span class="of">of 0h</span></b>
+          <div class="motto" id="motto">Six weeks. One step at a time.</div>
+          <div class="tasksmall" id="taskCount"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="weektabs" id="weektabs"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="weekhead">
+    <div>
+      <h2 id="weekTitle">Week 1 <span class="wh" id="weekHours"></span></h2>
+      <div class="phase" id="weekPhase"></div>
+    </div>
+    <div class="weekbar"><i id="weekBar"></i></div>
+  </div>
+
+  <div class="board show" id="board"></div>
+
+  <footer>
+    <span>Your progress is saved on this device. Open this file again to pick up where you left off.</span>
+    <button class="reset" id="reset">Reset checklist</button>
+  </footer>
+</div>
+
+<script>
+const SUBJECTS={
+  maths:{name:'Maths',v:'--m'}, english:{name:'English',v:'--e'},
+  physics:{name:'Physics',v:'--p'}, ict:{name:'ICT',v:'--i'}, business:{name:'Business',v:'--b'}
+};
+
+/* fixed weekly shape: weekdays 3.5h (2 + 1.5), Sat 3h (1+1+1), Sun 3h (1.5+1.5) */
+const WEEK_TEMPLATE=[
+  {day:'Monday',    sessions:[{sub:'maths',hrs:2},{sub:'english',hrs:1.5}]},
+  {day:'Tuesday',   sessions:[{sub:'physics',hrs:2},{sub:'ict',hrs:1.5}]},
+  {day:'Wednesday', sessions:[{sub:'business',hrs:2},{sub:'maths',hrs:1.5}]},
+  {day:'Thursday',  sessions:[{sub:'english',hrs:2},{sub:'physics',hrs:1.5}]},
+  {day:'Friday',    sessions:[{sub:'ict',hrs:2},{sub:'business',hrs:1.5}]},
+  {day:'Saturday',  sessions:[{sub:'physics',hrs:1},{sub:'business',hrs:1},{sub:'ict',hrs:1}]},
+  {day:'Sunday',    sessions:[{sub:'maths',hrs:1.5},{sub:'english',hrs:1.5}]}
+];
+
+const PHASE={1:'Foundations',2:'Foundations',3:'Practice',4:'Practice',5:'Past papers',6:'Final review'};
+const PHASE_NOTE={
+  1:'Build and finish your notes — get every topic written up.',
+  2:'Finish notes, flashcards and quote banks across the board.',
+  3:'Practise — textbook, workbook, case studies, revision activities.',
+  4:'Keep practising and start drilling your weakest spots.',
+  5:'Full past papers under timed conditions, then mark and fix.',
+  6:'Light, calm, confident review. Trust the work you put in.'
+};
+
+/* CONTENT[subject][week] = 3 sessions, in the order that subject appears across the week */
+const CONTENT={
+  maths:{
+    1:[["PowerPoint notes: Number","Textbook practice: Number"],
+       ["PowerPoint notes: Transformations","Textbook practice: Transformations"],
+       ["PowerPoint notes: Algebra 1","Start your formula flashcard deck"]],
+    2:[["Textbook practice: Algebra 1","PowerPoint notes: Measurement"],
+       ["Textbook practice: Measurement","PowerPoint notes: Geometry"],
+       ["Textbook practice: Geometry","Add new formulas to flashcards"]],
+    3:[["PowerPoint notes: Algebra 2","Textbook practice: Algebra 2"],
+       ["PowerPoint notes: Trigonometry","Flashcards: trig formulas"],
+       ["Textbook practice: Trigonometry"]],
+    4:[["PowerPoint notes: Graphing","Textbook practice: Graphing"],
+       ["PowerPoint notes: Sets, Vectors & Functions","Textbook practice: Sets, Vectors & Functions"],
+       ["Canvas worksheet: your weakest topic"]],
+    5:[["Past paper 1 — full, timed","Mark it against the mark scheme"],
+       ["Re-attempt every question you lost marks on"],
+       ["Past paper 2 — full, timed","Log your mistakes"]],
+    6:[["Canvas worksheet: weak topics","Drill all formula flashcards"],
+       ["Skim notes for your 3 weakest topics"],
+       ["Light mixed warm-up set","Recall every formula from memory"]]
+  },
+  english:{
+    1:[["Anthology notes: A Midsummer Night's Dream — Acts 1–2"],
+       ["Anthology notes: AMND — Acts 3–5","Note key themes & characters (AMND)"],
+       ["Anthology notes: To Kill a Mockingbird — opening chapters"]],
+    2:[["Anthology notes: TKAM — middle chapters"],
+       ["Anthology notes: TKAM — final chapters","Build a quote bank (TKAM)"],
+       ["Build a quote bank (AMND)","List key themes for both texts"]],
+    3:[["TKAM revision booklet — activities 1–2"],
+       ["TKAM revision booklet — activities 3–4","Note character arcs (TKAM)"],
+       ["TKAM revision booklet — finish remaining activities"]],
+    4:[["Plan an essay for a random AMND prompt"],
+       ["Write a timed essay — AMND","Mark it against the criteria"],
+       ["Plan an essay for a random TKAM prompt","Memorise 5 key quotes"]],
+    5:[["Write a timed essay — TKAM","Self-mark against the rubric"],
+       ["Write a timed essay — AMND (new prompt)","Improve your weakest paragraph"],
+       ["Practice essay — whichever text feels weaker","Refine your strongest essay plan"]],
+    6:[["Review quote bank — AMND"],
+       ["Review quote bank — TKAM","Re-read your two best essay plans"],
+       ["Skim anthology notes for both texts","Memorise any last quotes"]]
+  },
+  physics:{
+    1:[["Summary notes + formula sheet: Thermal Physics","Workbook questions: Thermal Physics"],
+       ["Summary notes + formula sheet: Waves and Sound","Workbook questions: Waves and Sound"],
+       ["Workbook questions: General Physics (revisit)"]],
+    2:[["Summary notes + formula sheet: Rays and Waves","Summary notes + formula sheet: Atoms and Radioactivity"],
+       ["Summary notes + formula sheet: Space Physics","Workbook questions: Space Physics"],
+       ["Workbook questions: Forces and Motion (revisit)"]],
+    3:[["Workbook questions: Forces and Pressure","Workbook questions: Forces and Energy"],
+       ["Workbook questions: Electricity","Drill formula sheets (15 min)"],
+       ["Workbook questions: Magnets and Currents"]],
+    4:[["Workbook questions: Rays and Waves","Workbook questions: Atoms and Radioactivity"],
+       ["Re-do any workbook questions you found hard","Formula recall from memory"],
+       ["Workbook questions: Thermal Physics (recap)"]],
+    5:[["Past paper 1 — full, timed","Mark it (note the method marks)"],
+       ["Re-attempt the long-answer questions you missed","Formula sheet drill"],
+       ["Past paper — multiple-choice section, timed"]],
+    6:[["Past paper 2 — timed","Quick mark + note remaining gaps"],
+       ["Review all formula sheets","Skim notes for your weakest topics"],
+       ["Final formula recall + key definitions"]]
+  },
+  business:{
+    1:[["Slideshow notes: Operations management","Flashcards: Operations management"],
+       ["Slideshow notes: External influences on business","Flashcards: External influences"],
+       ["Re-read your notes: Understanding business activity"]],
+    2:[["Flashcards: Understanding business activity","Flashcards: People in business"],
+       ["Flashcards: Marketing","Re-read notes: People in business"],
+       ["Re-read notes: Marketing"]],
+    3:[["Case study: Understanding business activity","Case study: People in business"],
+       ["Case study: Marketing","Drill flashcards (10 min)"],
+       ["Case study: Operations management"]],
+    4:[["Case study: External influences","Re-do a case study you found hard"],
+       ["Practice an evaluation question","Flashcard drill — all topics"],
+       ["Apply a key model to a mini case"]],
+    5:[["Past paper 1 — full, timed","Mark it against the rubric"],
+       ["Re-attempt the evaluation questions","Flashcard drill"],
+       ["Past paper — short-answer section, timed"]],
+    6:[["Past paper 2 — timed","Quick mark + note gaps"],
+       ["Run through all flashcards","Skim your case-study notes"],
+       ["Review key terms & formulas"]]
+  },
+  ict:{
+    1:[["ICT website — first theory section","Make notes from that section"],
+       ["NotebookLM tasks — theory topic 1","ICT website — next section + notes"],
+       ["Review your theory notes so far"]],
+    2:[["ICT website — next theory section + notes"],
+       ["NotebookLM tasks — theory topic 2","Make notes for the remaining theory topics"],
+       ["Flashcards / quick recall of key ICT terms"]],
+    3:[["Practical past paper: Document production"],
+       ["Practical past paper: Spreadsheets","Review the mark scheme"],
+       ["Practical past paper: Presentations"]],
+    4:[["Practical past paper: Databases"],
+       ["Practical past paper: Website authoring","Re-do any tasks you found hard"],
+       ["Theory past paper — short questions"]],
+    5:[["Theory past paper — full, timed"],
+       ["Practical past paper — full, timed (mixed)","Mark against the scheme"],
+       ["Re-attempt your weakest practical task"]],
+    6:[["Review theory notes + key terms"],
+       ["Quick run of your weakest practical paper","Skim mark schemes for common mistakes"],
+       ["Final review of ICT terminology"]]
+  }
+};
+
+/* build the plan */
+const PLAN=[];
+for(let w=1; w<=6; w++){
+  const counters={}; const week={n:w, days:[]};
+  WEEK_TEMPLATE.forEach((d,di)=>{
+    const day={label:d.day, dayIdx:di, sessions:[]};
+    d.sessions.forEach(s=>{
+      const idx=counters[s.sub]||0; counters[s.sub]=idx+1;
+      const tasks=(CONTENT[s.sub][w] && CONTENT[s.sub][w][idx]) || ["Practice / catch-up on this subject"];
+      day.sessions.push({
+        sub:s.sub, name:SUBJECTS[s.sub].name, v:SUBJECTS[s.sub].v, hrs:s.hrs,
+        items:tasks.map((t,i)=>({id:`w${w}-d${di}-${s.sub}-${i}`, text:t}))
+      });
+    });
+    week.days.push(day);
+  });
+  PLAN.push(week);
+}
+
+const ALL_IDS=[]; let TOTAL_HOURS=0; const HOURS_BY_TASK={};
+PLAN.forEach(w=>w.days.forEach(d=>d.sessions.forEach(s=>{
+  TOTAL_HOURS+=s.hrs;
+  const per=s.hrs/s.items.length;
+  s.items.forEach(it=>{ ALL_IDS.push(it.id); HOURS_BY_TASK[it.id]=per; });
+})));
+
+/* state */
+const KEY='studyRunway.v2';
+let state={checks:{}, exam:null};
+try{ const raw=localStorage.getItem(KEY); if(raw) state=Object.assign(state,JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+function mondayOfThisWeek(){ const d=new Date(); d.setHours(0,0,0,0);
+  const off=(d.getDay()+6)%7; d.setDate(d.getDate()-off); return d; }
+const ANCHOR=mondayOfThisWeek();
+function dateFor(week,dayIdx){ const d=new Date(ANCHOR); d.setDate(d.getDate()+(week-1)*7+dayIdx); return d; }
+const FMT=new Intl.DateTimeFormat(undefined,{day:'numeric',month:'short'});
+if(!state.exam){ const e=new Date(ANCHOR); e.setDate(e.getDate()+42); state.exam=e.toISOString().slice(0,10); save(); }
+
+let activeWeek=1, activeFilter='all';
+(function(){ const t=new Date(); t.setHours(0,0,0,0);
+  for(let w=1;w<=6;w++){ if(t>=dateFor(w,0)&&t<=dateFor(w,6)){activeWeek=w;break;} } })();
+
+function fmtHrs(h){ const wh=Math.floor(h), m=Math.round((h-wh)*60);
+  if(wh===0) return m+'m'; return m? `${wh}h ${m}m` : `${wh}h`; }
+
+/* tabs + chips */
+const weektabs=document.getElementById('weektabs');
+PLAN.forEach(w=>{
+  const b=document.createElement('button'); b.className='wt'; b.dataset.week=w.n;
+  b.innerHTML=`Week ${w.n}<small>${PHASE[w.n]}</small>`;
+  b.onclick=()=>{ activeWeek=w.n; renderAll(); };
+  weektabs.appendChild(b);
+});
+const chips=document.getElementById('chips');
+function addChip(key,label,vvar){
+  const c=document.createElement('button'); c.className='chip'; c.dataset.filter=key;
+  if(vvar) c.style.setProperty('--c',`var(${vvar})`);
+  c.innerHTML=(key==='all'?'':`<span class="dot"></span>`)+label;
+  c.onclick=()=>{ activeFilter=key; renderAll(); };
+  chips.appendChild(c);
+}
+addChip('all','All subjects');
+Object.entries(SUBJECTS).forEach(([k,s])=>addChip(k,s.name,s.v));
+
+/* board */
+const board=document.getElementById('board');
+const today=new Date(); today.setHours(0,0,0,0);
+function countDone(ids){ return ids.reduce((n,id)=>n+(state.checks[id]?1:0),0); }
+
+function renderBoard(){
+  const wk=PLAN[activeWeek-1];
+  board.classList.remove('show'); board.innerHTML=''; let anyVisible=false;
+
+  wk.days.forEach(day=>{
+    const sessions=day.sessions.filter(s=> activeFilter==='all'?true:s.sub===activeFilter);
+    if(sessions.length===0) return; anyVisible=true;
+
+    const date=dateFor(activeWeek, day.dayIdx);
+    const isToday=date.getTime()===today.getTime();
+    const dayIds=[]; let dayHrs=0;
+    sessions.forEach(s=>{ dayHrs+=s.hrs; s.items.forEach(it=>dayIds.push(it.id)); });
+    const done=countDone(dayIds), total=dayIds.length, complete=total>0&&done===total;
+
+    const card=document.createElement('div');
+    card.className='day'+(isToday?' today':'')+(complete?' complete':'');
+    let html=`<div class="day-top">
+      <div><span class="d-name">${day.label}</span><span class="d-date">${FMT.format(date)}</span>
+      ${isToday?'<span class="today-pill" style="margin-left:8px">Today</span>':''}</div>
+      <span class="d-mini">${fmtHrs(dayHrs)} · ${done}/${total}${complete?' ✓':''}</span></div>`;
+    sessions.forEach(s=>{
+      html+=`<div class="session" style="--c:var(${s.v})">
+        <div class="session-h"><span class="sdot"></span>${s.name}<span class="hrs">${fmtHrs(s.hrs)}</span></div>`;
+      s.items.forEach(it=>{
+        const on=!!state.checks[it.id];
+        html+=`<div class="task${on?' checked':''}" data-id="${it.id}">
+          <span class="box"><svg viewBox="0 0 18 18"><polyline points="3,9 7,13 15,4"></polyline></svg></span>
+          <span class="txt">${it.text}</span></div>`;
+      });
+      html+=`</div>`;
+    });
+    card.innerHTML=html; board.appendChild(card);
+  });
+
+  if(!anyVisible){
+    board.innerHTML=`<div class="empty">No ${SUBJECTS[activeFilter]?SUBJECTS[activeFilter].name:''} sessions here. Try another week or “All subjects”.</div>`;
+  }
+  board.querySelectorAll('.task').forEach(t=>{
+    t.onclick=()=>{ const id=t.dataset.id;
+      if(state.checks[id]) delete state.checks[id]; else state.checks[id]=true;
+      t.classList.toggle('checked'); save(); refreshProgress(); };
+  });
+  Array.from(board.children).forEach((c,i)=>{ if(c.classList.contains('day')) c.style.animationDelay=(i*60)+'ms'; });
+  void board.offsetWidth; board.classList.add('show');
+}
+
+const CIRC=2*Math.PI*52;
+function hoursDone(){ let h=0; for(const id in state.checks){ if(state.checks[id]&&HOURS_BY_TASK[id]) h+=HOURS_BY_TASK[id]; } return h; }
+function refreshProgress(){
+  const totalDone=countDone(ALL_IDS), total=ALL_IDS.length, pct=total?totalDone/total:0;
+  document.getElementById('ringFill').style.strokeDashoffset=CIRC*(1-pct);
+  document.getElementById('pctNum').textContent=Math.round(pct*100)+'%';
+  document.getElementById('hoursDone').innerHTML=`${fmtHrs(hoursDone())} <span class="of">of ${fmtHrs(TOTAL_HOURS)} studied</span>`;
+  document.getElementById('taskCount').textContent=`${totalDone} of ${total} tasks ticked`;
+  document.getElementById('motto').textContent=mottoFor(pct);
+  PLAN.forEach(w=>{
+    const ids=[]; w.days.forEach(d=>d.sessions.forEach(s=>s.items.forEach(it=>ids.push(it.id))));
+    const wpct=ids.length?countDone(ids)/ids.length:0;
+    const tab=weektabs.querySelector(`[data-week="${w.n}"]`);
+    tab.classList.toggle('done-week', wpct===1);
+    if(w.n===activeWeek) document.getElementById('weekBar').style.width=(wpct*100)+'%';
+  });
+}
+function mottoFor(p){
+  if(p>=1) return "Plan complete. Go ace it.";
+  if(p>=.75) return "Almost there — finish strong.";
+  if(p>=.5) return "Halfway. Real momentum now.";
+  if(p>=.25) return "You're building a rhythm.";
+  if(p>0) return "Nice start — keep it going.";
+  return "Six weeks. One step at a time.";
+}
+
+const examInput=document.getElementById('examDate');
+examInput.value=state.exam;
+examInput.onchange=()=>{ state.exam=examInput.value; save(); tickCountdown(); };
+function tickCountdown(){
+  const box=document.getElementById('countdown');
+  const target=new Date(state.exam+'T09:00:00'); let ms=target-new Date();
+  if(ms<=0){ box.innerHTML=`<div class="cd-cell" style="min-width:auto;padding:14px 20px"><div class="cd-num" style="font-size:20px">Exam time</div><div class="cd-lbl">good luck</div></div>`; return; }
+  const d=Math.floor(ms/864e5); ms-=d*864e5;
+  const h=Math.floor(ms/36e5); ms-=h*36e5;
+  const m=Math.floor(ms/6e4); ms-=m*6e4; const s=Math.floor(ms/1e3);
+  const cell=(n,l)=>`<div class="cd-cell"><div class="cd-num">${String(n).padStart(2,'0')}</div><div class="cd-lbl">${l}</div></div>`;
+  box.innerHTML=cell(d,'days')+cell(h,'hrs')+cell(m,'min')+cell(s,'sec');
+}
+
+function weekHours(w){ let h=0; PLAN[w-1].days.forEach(d=>d.sessions.forEach(s=>h+=s.hrs)); return h; }
+function renderAll(){
+  weektabs.querySelectorAll('.wt').forEach(t=>t.classList.toggle('active', +t.dataset.week===activeWeek));
+  chips.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.filter===activeFilter));
+  document.getElementById('weekTitle').innerHTML=`Week ${activeWeek} <span class="wh">· ${PHASE[activeWeek]} · ${fmtHrs(weekHours(activeWeek))} planned</span>`;
+  document.getElementById('weekPhase').textContent=PHASE_NOTE[activeWeek];
+  renderBoard(); refreshProgress();
+}
+document.getElementById('reset').onclick=()=>{
+  if(confirm('Clear every tick and start the plan fresh?')){ state.checks={}; save(); renderAll(); }
+};
+
+renderAll(); tickCountdown(); setInterval(tickCountdown,1000);
+</script>
+</body>
+</html>
